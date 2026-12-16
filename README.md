@@ -1,4 +1,4 @@
-# agent-skills
+# ciberman-agent-skills
 
 A small collection of personal [Claude Code](https://claude.com/claude-code) skills I use
 day to day, mostly opinionated documentation helpers. Take what's useful.
@@ -6,11 +6,11 @@ day to day, mostly opinionated documentation helpers. Take what's useful.
 ## Install (Claude Code)
 
 ```
-/plugin marketplace add jhm-ciberman/agent-skills
-/plugin install devkit@ciberman
+/plugin marketplace add jhm-ciberman/ciberman-agent-skills
+/plugin install ciberman@ciberman
 ```
 
-The skills then live under the `devkit:` prefix, e.g. run `/devkit:php-docblock-writing`
+The skills then live under the `ciberman:` prefix, e.g. run `/ciberman:php-docblock-writing`
 after writing some PHP (or just let Claude reach for it from its description).
 
 ## What's inside
@@ -30,14 +30,12 @@ Everything is a skill (a `SKILL.md` folder), so it works in Claude and Codex ali
 
 ## Using the skills in Codex
 
-The skills are plain `SKILL.md` folders, so they work in Codex too. Point Codex's skills
-directory at them:
+Codex installs the same marketplace:
 
 ```bash
-ln -s "$(pwd)/devkit/skills" ~/.agents/skills
+codex plugin marketplace add jhm-ciberman/ciberman-agent-skills
+codex plugin add ciberman@ciberman
 ```
-
-(Or copy the folders in.)
 
 ## License
 

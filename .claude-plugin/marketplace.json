@@ -5,8 +5,8 @@
   },
   "plugins": [
     {
-      "name": "devkit",
-      "source": "./devkit",
+      "name": "ciberman",
+      "source": "./ciberman",
       "description": "Javier 'Ciberman' Mora's personal Claude Code skills and commands."
     }
   ]
