@@ -6,8 +6,8 @@
   "plugins": [
     {
       "name": "ciberman",
-      "source": "./ciberman",
-      "description": "Javier 'Ciberman' Mora's personal Claude Code skills and commands."
+      "source": "./",
+      "description": "Javier 'Ciberman' Mora's personal agent skills."
     }
   ]
 }

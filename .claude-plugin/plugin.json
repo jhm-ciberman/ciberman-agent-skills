@@ -2,7 +2,6 @@
   "name": "ciberman",
   "displayName": "Ciberman",
   "description": "Personal skills: C# and PHP docblock writing, plus GitHub and Laravel workflow helpers.",
-  "version": "0.13.0",
   "author": {
     "name": "Javier Mora",
     "url": "https://github.com/jhm-ciberman"
