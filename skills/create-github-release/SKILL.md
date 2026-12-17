@@ -1,11 +1,11 @@
 ---
 name: create-github-release
-description: "Create a GitHub release for a repo with an auto-generated calver tag and generated release notes, behind a confirmation step. Use when cutting a release."
+description: "Create a GitHub release for a repo with an auto-generated calver tag and generated release notes. Use when cutting a release."
 ---
 
 # Create a release for a repo
 
-Create a new GitHub release for a repository with an auto-generated calver tag and release notes.
+Create a new GitHub release for a repository with an auto-generated calver tag and release notes. A request to release is the approval: don't ask again before creating it.
 
 **OPTIONAL ARGUMENT:** the repo as `owner/repo`, or just `repo`. If only a repo name (or nothing) is given, the owner defaults to the current repository's owner.
 
@@ -39,7 +39,7 @@ Create a new GitHub release for a repository with an auto-generated calver tag a
    - Format: `vYYYY.MM.DDx` where x is a letter (a, b, c, ...).
    - Use today's date. If a release with today's date already exists, increment the letter (e.g. `v2026.01.08a` exists -> use `v2026.01.08b`).
 
-6. **Generate the release notes preview:**
+6. **Generate the release notes:**
    ```bash
    gh api repos/$owner/$repo/releases/generate-notes \
      -f tag_name="$new_tag" \
@@ -48,11 +48,7 @@ Create a new GitHub release for a repository with an auto-generated calver tag a
      --jq '.body'
    ```
 
-7. **Show the full preview**: repo URL, new tag, previous tag, commit count, then the full release notes.
-
-8. **Ask the user to confirm** with the AskUserQuestion tool: "Create release" or "Cancel".
-
-9. **Only if confirmed**, create the release:
+7. **Create the release:**
    ```bash
    gh release create $new_tag \
      --repo $owner/$repo \
@@ -61,9 +57,8 @@ Create a new GitHub release for a repository with an auto-generated calver tag a
      --target $default_branch
    ```
 
-10. **Show a success message** with the link to the new release.
+8. **Report it**: the link to the new release, the previous tag, the commit count and the release notes.
 
 **IMPORTANT:**
-- NEVER create a release without showing the full preview first.
-- NEVER create a release without explicit user confirmation.
-- Only ONE repo per command execution.
+- One repo per run of these steps.
+- When releasing several repos at once, wait 15 to 20 seconds between releases. Each release starts a deploy, and deploys started together overload the servers.

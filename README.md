@@ -11,7 +11,7 @@ My personal agent skills: the ones I use every day, mostly opinionated helpers f
 - **`artisan-docs-writer`**: write docs in Laravel's expressive style.
 - **`org-prs`**: list all open PRs across a GitHub org or account, with CI status.
 - **`pending-releases`**: find repos with unreleased commits and show their pending changelogs.
-- **`create-github-release`**: cut a release with an auto-generated calver tag and notes, behind a confirmation step.
+- **`create-github-release`**: cut a release with an auto-generated calver tag and notes.
 - **`release-all`**: cut calver releases across an org's deployable repos that have pending commits.
 - **`merge-all-dependabot-prs`**: review and merge Dependabot PRs across an org's deployable repos, catching the rare bad one.
 
